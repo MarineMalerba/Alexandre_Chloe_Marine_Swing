@@ -86,8 +86,12 @@ class ForwardCurveSimulator:
         """
         return -0.5 * np.sum(sigma**2, axis=0) * dt
 
-    
-
+    def update_prices(self, prices, log_return, correction):
+        """
+        Step 7: update the forward prices with the stochastic log-return and the Ito correction.
+        Returns an array with one row per scenario and one column per delivery date.
+        """
+        return prices * np.exp(log_return + correction)
     
     
         
