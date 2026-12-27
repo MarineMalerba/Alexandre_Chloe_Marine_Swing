@@ -3,19 +3,18 @@ import sys
 from pathlib import Path
 import pandas as pd
 
-# Set up so that the script works from any folder
+#Make the script works from any folder
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "pricing"))
 from swing_options import Swing_Option
 
-# Given parameters
+#Parameters given
 K_ATM = 64.815 #EUR/MWh
 qmin = 5.0 #GWh/day
 qmax = 50.0 #same unit as qmin
 Qn = 600.0 #GWh for Q1 2028
 IV_ATM = 0.40
-
-# Our assumptions
+#Assumptions used
 rf = 0.03
 valuation_date = pd.Timestamp("2026-10-23")
 
@@ -27,7 +26,6 @@ def load_ttf_curve(start, end):
     data["date"] = pd.to_datetime(data["date"], format="%d-%m-%Y")
     data["price"] = data["price"].astype(float)
     return data[(data["date"]>=start)&(data["date"]<=end)]
-
 
 if __name__ == "__main__":
     q1_28 = load_ttf_curve("2028-01-01", "2028-03-31")
@@ -41,3 +39,6 @@ if __name__ == "__main__":
     print(f"total:{total:,.0f} EUR")
     print(f"base: {base:,.0f} EUR")
     print(f"flex: {flex:,.0f} EUR")
+
+#Question 5: Price a Put Swing Option using the same method
+
