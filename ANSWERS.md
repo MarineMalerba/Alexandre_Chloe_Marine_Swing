@@ -7,7 +7,6 @@ The forward part is negative, as we could have expected, since the average price
 No, it is not correct to use only the ATM vol. We use the ATM implied volatility as a simplification, since ATM options are the most liquid.
 First, it assumes there is no skew, as we use ATM vol for all options, even for OTM or ITM options. The thing is, a swing option is a strip of options with different maturities and some of them are ITM (in the data, some days are below or above 64.815 EUR/MWh) and some others OTM and should thus not be priced using ATM vol.
 Second, only using one ATM vol means that we are underestimating the short-term volatility, precisely when it is highest and where the largest number of trades take place. 
-Third, for the forward curve simulation (Part 2), the model relies on a static correlation based on past data and keeps it fixed, whereas in reality it should be variable.
 
 ## 3. TTF is the most liquid hub in Europe, how would you use TTF volatility surface to get an implied volatility surface of another hub ?
 Since TTF is the most liquid hub in Europe, we can use its volatility surface to reproduce the implied volatility surface of a less liquid hub (just like we used Germany's volatility surface to build France's in the course).
