@@ -169,4 +169,7 @@ if __name__ == "__main__":
     print("Test step 5: stochastic log-return (first step)")
     print("shape (scenarios, delivery dates):", log_return.shape)
 
-    
+    #Step 6: Calculate the appropriate correction term using the total instantaneous variance of each forward price.
+    correction = simulator.ito_correction(sigma_start, dt)
+    print("Test step 6: Ito correction (first step, first delivery date)")
+    print(correction[0])
