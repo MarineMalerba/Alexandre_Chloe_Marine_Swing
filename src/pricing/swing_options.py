@@ -4,7 +4,8 @@ from european_options import EuropeanOption
 
 class Swing_Option:
   """
-  We define a method to price lower bound call swing options, options that we can define as "take or pay options".
+  We define a method to price lower bound call or put swing options, options that we can define as "take or pay options".
+  By definition, a vanilla option can be exercised only once, whereas a swing option can be exercised several times during the life of the product, as long as we respect some constraints on the daily and total volumes.
   We use the Keppo method here.
   option_type = "call": the holder buys gas at K (long forward on qmin + strip of calls on qmax - qmin)
   option_type = "put" : the holder sells gas at K (short forward on qmin + strip of puts on qmax - qmin)
