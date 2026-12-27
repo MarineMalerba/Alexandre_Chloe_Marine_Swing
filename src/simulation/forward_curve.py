@@ -72,6 +72,13 @@ class ForwardCurveSimulator:
         """
         return self.rng.standard_normal((3, self.n_simu))
         
+    def stochastic_log_return(self, sigma, shocks, dt):
+        """
+        Step 5: compute the random part of the log-return, the shocks are scaled by sqrt(dt).
+        Returns an array with one row per scenario and one column per delivery date.
+        """
+        return shocks.T @ sigma * np.sqrt(dt)
+
     
     
         
