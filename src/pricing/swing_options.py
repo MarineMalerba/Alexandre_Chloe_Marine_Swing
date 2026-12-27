@@ -42,17 +42,16 @@ class Swing_Option:
         daily_calls = []
         for i in range(nb_days):
             daily_price = ttf_curve[i]
-            
-            maturity_date = T_list[i]
-            maturity = len(T_list[:i])/365
-            
+            maturity = T_list[i]
+
             # We instantiate the option for that specific day
-            opt = EuropeanOption(S=daily_price, K=self.K, T=maturity, r=rf_rate, sigma=sigma, option_type=self.option_type)
+            opt = EuropeanOption(S=daily_price * np.exp(-rf_rate * maturity), K=self.K, T=maturity, r=rf_rate, sigma=sigma, option_type=self.option_type)
             # Append the price and the index 'i' to remember which day it was
             daily_calls.append((opt.price(), i))
             
-        # We sort the days to prioritize the ones where exercising the option gives the highest payoff
-        daily_calls.sort(reverse=True, key=lambda x: x[0])
+        # We rank the days by intrinsic value on the forward curve
+        sign = 1 if self.option_type == "call" else -1
+        daily_calls.sort(reverse=True, key=lambda x: sign * (ttf_curve[x[1]] - self.K))
         
         # Initialize the total present value of the flexibility to 0 and will accumulate the payoff of the options exercised on the best days
         flex_pv = 0
