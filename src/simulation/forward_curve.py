@@ -179,3 +179,13 @@ if __name__ == "__main__":
     print("Test step 7: updated prices after the first step")
     print("shape (scenarios, delivery dates):", prices.shape)
     print("average price:", prices.mean())
+
+    #Step 8: Repeat Steps 2–7 for every simulation date, storing the resulting daily PFCs.
+    #Step 9: Return a pandas DataFrame containing the simulated daily Price Forward Curves
+    # New simulator with the same seed, so the full simulation does not depend on the tests above
+    simulator = ForwardCurveSimulator(initial_curve, delivery_dates, simulation_dates, a, b, c, d, n_paths, np.random.default_rng(42))
+    results = simulator.simulate()
+    print("Test steps 8-9: simulated daily PFCs on", simulation_dates[-1].date(), "(EUR/MWh)")
+    print("shape (delivery dates, scenarios):", results.shape)
+    print(results.iloc[:, :5].head())
+    print("average price:", results.values.mean())
