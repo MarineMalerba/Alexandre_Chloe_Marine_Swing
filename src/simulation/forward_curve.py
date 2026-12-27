@@ -60,14 +60,15 @@ class ForwardCurveSimulator:
         s1 = self.a / (tau + self.d)
         s2 = self.b / np.sqrt(tau + self.d)
         s3 = np.full_like(tau, self.c)
-        # sigma = np.stack([s1, s2, s3], axis=0)
+        #We put the 3 factors in one array (one row for each factor) to multiply them by the shocks later
         return np.stack([s1, s2, s3], axis=0)
 
     def brownian_shocks(self):
         """
         Step 4: draw three independent standard normal shocks for each scenario, for one simulation step.
         The same three shocks are used for all the delivery dates.
-        Returns an array with one row per factor and one column per scenario.
+        The factors are all orthogonal like in a PCA, so there is no correlation between them.
+        The function returns an array with one row per factor and one column per scenario.
         """
         return self.rng.standard_normal((3, self.n_simu))
         
