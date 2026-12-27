@@ -79,6 +79,15 @@ class ForwardCurveSimulator:
         """
         return shocks.T @ sigma * np.sqrt(dt)
 
+    def ito_correction(self, sigma, dt):
+        """
+        Step 6: compute the Ito correction, -0.5 * total instantaneous variance * dt (independent factors).
+        Returns an array with one value per delivery date.
+        """
+        return -0.5 * np.sum(sigma**2, axis=0) * dt
+
+    
+
     
     
         
