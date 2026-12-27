@@ -156,3 +156,11 @@ if __name__ == "__main__":
     print("shape (factors, delivery dates):", sigma_start.shape)
     print("on", simulation_dates[0].date(), ":", sigma_start[:, 0])
     print("on", simulation_dates[-1].date(), ":", sigma_end[:, 0])
+
+    #Step 4: Generate three independent standard normal random variables for each Monte Carlo scenario and simulation step.
+    shocks = simulator.brownian_shocks()
+    print("Test step 4: Brownian shocks (first step)")
+    print("shape (factors, scenarios):", shocks.shape)
+    print("mean and std:", shocks.mean(), shocks.std())
+
+    
