@@ -6,10 +6,10 @@ class swing_upper_bound:
     We create a class to price the swing option on each simulated forward curve in Part 2, using the lower bound solution found.
     The curves simulated in Part 2 are taken as an input (last simulation date values).
     Parameters:
-    swing_option : Swing_Option, the call or put contract to price
-    simulated_curves : DataFrame, one row per delivery date and one column per scenario
-    valuation_date : the date of the price searched
-    simulation_date : date of the simulated curves (last simulation date)
+    swing_option: the call or put contract to price
+    simulated_curves: DataFrame, one row per delivery date and one column per scenario
+    valuation_date: the date of the price searched
+    simulation_date: the date of the simulated curves (last simulation date)
     """
     
     def __init__(self, swing_option, simulated_curves, valuation_date, simulation_date):
