@@ -64,7 +64,7 @@ class ForwardCurveSimulator:
         # sigma = np.stack([s1, s2, s3], axis=0)
         return np.stack([s1, s2, s3], axis=0)
 
-    def brownian_stocks(self):
+    def brownian_shocks(self):
         """
         Step 4: draw three independent standard normal shocks for each scenario, for one simulation step.
         The same three shocks are used for all the delivery dates.
