@@ -38,8 +38,7 @@ class Swing_Option:
         if flex_vol_left < 0:
             raise ValueError("Qn is too small to cover the qmin volume ")
 
-        # Calculate daily call option prices
-        # We store them in a list of tuples (call_price, day_index)
+        # Calculate daily call option prices and we store them in a list of tuples (call_price, day_index)
         daily_calls = []
         for i in range(nb_days):
             daily_price = ttf_curve[i]
