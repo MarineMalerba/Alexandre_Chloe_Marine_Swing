@@ -5,17 +5,16 @@ class ForwardCurveSimulator:
     """
     Class to simulate the daily price forward curve (PFC) with a three-factor log-normal model:
     dF/F = a/(T-t+d) dW1 + b/sqrt(T-t+d) dW2 + c dW3
-
     Parameters:
-    ttf_curve : list or array, initial forward price for each delivery day (in EUR/MWh)
-    delivery_dates : dates of delivery, same length as ttf_curve
-    simulation_dates : dates on which the curve is simulated, the first one is the valuation date
-    a : float, weight of the short-term factor
-    b : float, weight of the mid-term factor
-    c : float, weight of the long-term factor (parallel shift)
-    d : float, keeps the volatility finite when the time to maturity gets close to 0
-    n_simu : int, number of Monte Carlo scenarios
-    rng : numpy random generator, fix its seed to get the same results at each run
+    ttf_curve: list or array, initial forward price for each delivery day (in EUR/MWh)
+    delivery_dates: dates of delivery, same length as ttf_curve
+    simulation_dates: dates on which the curve is simulated, the first one is the valuation date
+    a: float, weight of the short-term factor, to model an impact that fades quickly
+    b: float, weight of the mid-term factor
+    c: float, weight of the long-term factor (parallel shift)
+    d: float, keeps the volatility finite when the time to maturity gets close to 0
+    n_simu: int, number of Monte Carlo scenarios
+    rng: numpy random generator, fix its seed to get the same results at each run
     """
     def __init__(self, ttf_curve, delivery_dates, simulation_dates, a, b, c, d, n_simu, rng=None):
         self.ttf_curve = np.array(ttf_curve, dtype=float)
