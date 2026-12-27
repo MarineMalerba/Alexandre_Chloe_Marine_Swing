@@ -173,3 +173,9 @@ if __name__ == "__main__":
     correction = simulator.ito_correction(sigma_start, dt)
     print("Test step 6: Ito correction (first step, first delivery date)")
     print(correction[0])
+
+    #Step 7: Update the forward prices using the stochastic log-return and the Ito correction.
+    prices = simulator.update_prices(prices, log_return, correction)
+    print("Test step 7: updated prices after the first step")
+    print("shape (scenarios, delivery dates):", prices.shape)
+    print("average price:", prices.mean())
