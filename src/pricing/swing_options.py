@@ -13,6 +13,8 @@ class Swing_Option:
   def __init__(self, K, qmin, qmax, Qn, option_type="call"):
         if option_type.lower() not in ["call", "put"]:
             raise ValueError("option_type must be 'call' or 'put'.")
+        if qmax < qmin:
+            raise ValueError("qmax must be greater than or equal to qmin.")
         self.option_type = option_type.lower()
         self.K = K
         self.qmin = qmin
