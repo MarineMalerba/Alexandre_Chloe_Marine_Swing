@@ -61,6 +61,7 @@ class ForwardCurveSimulator:
         s1 = self.a / (tau + self.d)
         s2 = self.b / np.sqrt(tau + self.d)
         s3 = np.full_like(tau, self.c)
+        # sigma = np.stack([s1, s2, s3], axis=0)
         return np.stack([s1, s2, s3], axis=0)
 
 if __name__ == "__main__":
@@ -79,20 +80,23 @@ if __name__ == "__main__":
 
     simulator = ForwardCurveSimulator(initial_curve, delivery_dates, simulation_dates, a, b, c, d, n_paths, rng)
 
-    #Step 1
+    #Step 1: Create a NumPy array containing one forward price per Monte Carlo scenario and delivery date. Initialize every scenario using the same daily PFC.
     prices = simulator.initialize_prices()
     print("Test step 1: initial prices")
     print("shape (scenarios, delivery dates):", prices.shape)
     print("average price:", prices.mean())
 
-    #Step 2
+    #Step 2: For each simulation date, calculate the remaining time to every delivery date
     tau_start = simulator.time_to_maturity(simulation_dates[0])
     tau_end = simulator.time_to_maturity(simulation_dates[-1])
     print("Test step 2: time to maturity in years (first and last delivery date)")
     print("on", simulation_dates[0].date(), ":", tau_start[0], tau_start[-1])
     print("on", simulation_dates[-1].date(), ":", tau_end[0], tau_end[-1])
 
-    #Step 3
+    #Step 3: a.	For every delivery date, calculate the three volatility factors:
+    # s1 = a / (tau + d), 
+    # s2 = b / np.sqrt(tau + d), 
+    # s3 = np.full_like(tau, c)
     sigma_start = simulator.factor_loadings(tau_start)
     sigma_end = simulator.factor_loadings(tau_end)
     print("Test step 3: volatility factors s1, s2, s3 (first delivery date)")
