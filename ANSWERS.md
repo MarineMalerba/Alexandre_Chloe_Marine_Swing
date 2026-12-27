@@ -1,4 +1,7 @@
 # Part 1 
+## 1. Price of the swing option (call) on Q1 2028
+The code returns a value of 911 756 EUR for the swing call option and the given parameters. This can be decomposed into -704 638 EUR for the forwards and 1 616 394 EUR for the calls. For this calculation, we used a risk-free rate of 3% (assumption) and the 23/10/2026 as the valuation date, the date given in Part 2.
+The forward part is negative, as we could have expected, since the average price of the curve (63.20 EUR/MWh) is below the current strike (64.815), so buying the qmin volume at K means losing money.
 
 ## 2. Is it correct to use only the ATM vol? if not why?
 No, it is not correct to use only the ATM vol. We use the ATM implied volatility as a simplification, since ATM options are the most liquid.
