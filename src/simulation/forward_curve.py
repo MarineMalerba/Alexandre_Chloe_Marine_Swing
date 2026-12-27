@@ -163,4 +163,10 @@ if __name__ == "__main__":
     print("shape (factors, scenarios):", shocks.shape)
     print("mean and std:", shocks.mean(), shocks.std())
 
+    #Step 5: Using the factor loadings and Brownian shocks, calculate the stochastic component of the log-return for every delivery date and scenario.
+    dt = (simulation_dates[1] - simulation_dates[0]).days / 365
+    log_return = simulator.stochastic_log_return(sigma_start, shocks, dt)
+    print("Test step 5: stochastic log-return (first step)")
+    print("shape (scenarios, delivery dates):", log_return.shape)
+
     
