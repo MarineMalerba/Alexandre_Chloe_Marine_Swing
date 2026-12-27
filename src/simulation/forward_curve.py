@@ -93,7 +93,28 @@ class ForwardCurveSimulator:
         """
         return prices * np.exp(log_return + correction)
     
-    
+    def simulate(self):
+        """
+        Step 8: repeat steps 2 to 7 for every simulation date, updating the daily PFC of every scenario.
+        Step 9: return the simulation results.
+        Returns a DataFrame with one row per delivery date and one column per scenario,
+        with the simulated forward prices in EUR/MWh at the last simulation date.
+        """
+        prices = self.initialize_prices()
+        for i in range(len(self.simulation_dates) - 1):
+            # tau and sigma are taken at the start of the step
+            tau = self.time_to_maturity(self.simulation_dates[i])
+            sigma = self.factor_loadings(tau)
+            # calendar days between two simulation dates (3 days over a weekend)
+            dt = (self.simulation_dates[i+1] - self.simulation_dates[i]).days / 365
+            shocks = self.brownian_shocks()
+            log_return = self.stochastic_log_return(sigma, shocks, dt)
+            correction = self.ito_correction(sigma, dt)
+            prices = self.update_prices(prices, log_return, correction)
+        results = pd.DataFrame(prices.T, index=self.delivery_dates)
+        results.index.name = "Delivery date"
+        results.columns.name = "Scenario"
+        return results
         
 
 if __name__ == "__main__":
