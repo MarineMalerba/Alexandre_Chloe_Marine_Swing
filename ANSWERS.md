@@ -23,3 +23,9 @@ If we take Qmin=520 GWh, the holder has to buy 65 GWh more than the 455 GWh. We 
 ## 5. Price a Put Swing Option using the same methods
 Holding a Put Swing Option means that the holder has the right to sell gas at K instead of buying it, and earns money when the spot price S is below K, so we optimise K-S (instead of S-K for the call). The days with the best payoff are thus the ones with the lowest prices on the forward curve. We are short the forward for the qmin volume since the holder has the obligation to sell qmin every day at the price K, so its value is K-S. The daily options are puts instead of calls. With the same parameters as in question 1, we get a value of 2 950 610 EUR (704 638 EUR for the forwards and 2 245 972 EUR for the puts).
 As expected, the put is worth more than the call (911 756 EUR) because the average price of the curve is 63.20 EUR/MWh, which is below the strike of 64.815, so selling at K is more interesting than buying at K.
+
+# Part 2
+In this second part, the curve simulation Part, the parameters a,b,c,d were already given so we only had to compute the vol using the volatility factors. With these values, we got a simulated vol between 21% and 25%, which is lower than the 40% ATM vol used in Part 1.
+The average price of the simulated curves obtained is very close to our initial price (64.85 vs 64.815 EUR/MWh), which is what we expected since there is no drift or any new term that would change the average price.
+However, we obtained very different values for the curves from one scenario to another, meaning that looking only at the average level may not be enough (we look at this in Part 3).
+We also saw that the vol obtained is higher for the first days of January than for other dates such as end of March, showing that the vol increases when we get closer to the delivery date.
