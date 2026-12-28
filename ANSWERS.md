@@ -1,7 +1,9 @@
 # Part 1 
 ## 1. Price of the swing option (call) on Q1 2028
-The code returns a value of 911 756 EUR for the swing call option and the given parameters. This can be decomposed into -704 638 EUR for the forwards and 1 616 394 EUR for the calls. For this calculation, we used a risk-free rate of 3% (assumption) and the 23/10/2026 as the valuation date, the date given in Part 2.
+Unlike a vanilla option, which can be exercised only once, a swing option can be exercised several times (strip of options) as long as storage is available.
+Here, the code returns a value of 911 756 EUR for the swing call option and the given parameters. This can be decomposed into -704 638 EUR for the forwards and 1 616 394 EUR for the calls. For this calculation, we used a risk-free rate of 3% (assumption) and the 23/10/2026 as the valuation date, the date given in Part 2.
 The forward part is negative, as we could have expected, since the average price of the curve (63.20 EUR/MWh) is below the current strike (64.815), so buying the qmin volume at K means losing money.
+
 
 ## 2. Is it correct to use only the ATM vol? if not why?
 No, it is not correct to use only the ATM vol. We use the ATM implied volatility as a simplification, since ATM options are the most liquid.
@@ -15,7 +17,9 @@ Then, we determine the 50 delta (ATM) volatilities for the target hub, as ATM op
 However, we still have to keep in mind the limits mentioned in question 2.
 
 ## 4. Do we need to alter the code to take into Qmin and Qmax if they exist ? How would you alter the code to take into account a Qmin and Qmax ? 
-In a certain way, yes we need to alter the code, but only if Qmin and Qmax really limit and impact the total volume. In practice, Qmin comes from a take-or-pay clause: the holder has to pay for at least Qmin over the period, whether the gas is taken or not, so we treat Qmin as an obligation to buy.
+In our case Qn = Qmin = Qmax = 600 GWh, so the code allocates exactly Qn over the period and doesn't need separate Qmin and Qmax arguments. If Qmin and Qmax were different, we would have to add them as arguments: the volume needed to reach Qmin would be priced as forwards, since it is an obligation, and the volume between Qmin and Qmax as options.
+
+In a certain way, yes we need to alter the code, but only if Qmin and Qmax really limit and impact the total volume. In practice, Qmin comes from a take-or-pay clause: the holder has to pay for at least Qmin over the period, whether the gas is needed or not, so we treat Qmin as an obligation to buy.
 For example, in our case if qmin=5 and qmax=50 (GWh/day), the total volume would already be between 455 and 4550 GWh. Therefore, a Qmin below 455 and a Qmax above 4550 would not change anything in the code and don't need to be taken into account. For Qmax, the code is already taking its value into account using Qn, since we stop exercising the options once Qn is reached. For Qmin, we have to alter the code, if adding qmin every day is not enough to reach Qmin, the holder of the option will have to buy the missing quantity (Qmin - total qmin, with total qmin=455 GWh). To take this into account, we will allocate this missing volume to the days where we have the highest S-K and account for it as a forward and not an option since the holder has the obligation to buy this additional quantity. Then, the volume left between Qmin and Qmax is priced as options, like before.
 If we take Qmin=520 GWh, the holder has to buy 65 GWh more than the 455 GWh. We put 45 GWh on the day with the highest S-K (the maximum we can add per day) and 20 GWh on the second one, both as forwards. The 80 GWh left to reach Qn=600 are priced as options. Since we use forwards instead of options to take into account this difference we expect a lower price (less flexibility) and lower value of the swing option sold.
 

@@ -9,6 +9,7 @@ class Swing_Option:
   We use the Keppo method here.
   option_type = "call": the holder buys gas at K (long forward on qmin + strip of calls on qmax - qmin)
   option_type = "put" : the holder sells gas at K (short forward on qmin + strip of puts on qmax - qmin)
+  Qn = Qmin = Qmax: we allocate exactly Qn over the period, qmin every day and the rest on the best days.
   """
   def __init__(self, K, qmin, qmax, Qn, option_type="call"):
         if option_type.lower() not in ["call", "put"]:
@@ -39,6 +40,8 @@ class Swing_Option:
         
         if flex_vol_left < 0:
             raise ValueError("Qn is too small to cover the qmin volume ")
+        if self.Qn > self.qmax * nb_days:
+            raise ValueError("Qn is too big to be reached with qmax every day.")
 
         # Calculate daily call option prices and we store them in a list of tuples (call_price, day_index)
         daily_calls = []
@@ -91,9 +94,11 @@ if __name__ == "__main__":
     
     swing_pricer = Swing_Option(K_ATM, qmin, qmax, Qn)
   
-    # Dummy data to test the code
-    sample_curve = [60.0, 70.0, 64.815, 80.0, 55.0]
-    sample_maturities = [1/365, 2/365, 3/365, 4/365, 5/365] 
+    # Dummy prices to test the code on the 91 days of Q1 2028 (the real TTF prices are used in main_run.py)
+    nb_days = 91
+    sample_curve = np.linspace(66.0, 60.0, nb_days).tolist()
+    # The 1st of January 2028 is 435 days after the valuation date (23/10/2026)
+    sample_maturities = [(435 + i)/365 for i in range(nb_days)]
     #Final Pricing
     total_val, base_val, flex_val = swing_pricer.valuation(sample_curve, rf, sample_maturities, IV_ATM)
     
