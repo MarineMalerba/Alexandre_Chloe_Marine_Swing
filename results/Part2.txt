@@ -1,1 +1,20 @@
+Part 2: simulation of the forward curves, from 23/10/2026 to 31/12/2027
+10 000 scenarios and 91 delivery days (Q1 2028)
+Initial curve: 64.815 EUR/MWh for every day
 
+Time to maturity (first and last delivery day)
+- On 23/10/2026: 1.19 and 1.44 years
+- On 31/12/2027: 0.003 and 0.25 years (1 and 91 days)
+
+Volatility factors for the delivery of the 1st of January (short term, mid term, constant)
+- On 23/10/2026: 5.5%, 10.0%, 15.0%
+- On 31/12/2027: 31.7%, 23.9%, 15.0%
+
+Brownian shocks (first step)
+- Mean: 0.008 and standard deviation: 1.004 (we expect 0 and 1)
+
+Simulated curves on 31/12/2027, first 3 scenarios (EUR/MWh)
+- 01/01/2028: 60.82, 65.10, 53.41
+- 02/01/2028: 60.81, 65.10, 53.49
+- 03/01/2028: 60.81, 65.10, 53.56
+- Average price of the 10 000 simulated curves: 64.85 EUR/MWh
