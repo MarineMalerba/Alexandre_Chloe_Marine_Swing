@@ -75,5 +75,5 @@ if __name__=="__main__":
     print(f"lower bound on the initial curve: {lower_bound:,.0f} EUR")
     print(f"average price: {upper.average_price():,.0f} EUR")
     print(f"70% quantile price: {upper.quantile_price(0.70):,.0f} EUR")
-    #print(f"5% and 95% quantiles: {upper.quantile_price(0.05):,.0f} EUR and {upper.quantile_price(0.95):,.0f} EUR")
+    print(f"5% and 95% quantiles: {upper.quantile_price(0.05):,.0f} EUR and {upper.quantile_price(0.95):,.0f} EUR")
     #print(f"scenarios with a negative price: {(prices<0).mean():.0%}")
