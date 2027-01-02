@@ -51,6 +51,7 @@ if __name__=="__main__":
     print(f"total: {total:,.0f} EUR")
     print(f"base: {base:,.0f} EUR")
     print(f"flex: {flex:,.0f} EUR")
+    print("best days for the call:", [str(day.date()) for day in q1_28.nlargest(4, "price")["date"]])
 
 #Question 5: Price a Put Swing Option using the same method
     put_swing = Swing_Option(K_ATM, qmin, qmax, Qn, option_type="put")
