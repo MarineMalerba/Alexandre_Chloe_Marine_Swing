@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-#Make the script works from any folder
+#Make the script work from any folder
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "pricing"))
 sys.path.insert(0, str(ROOT / "src" / "simulation"))
