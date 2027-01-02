@@ -17,4 +17,5 @@ Simulated curves on 31/12/2027, first 3 scenarios (EUR/MWh)
 - 01/01/2028: 60.82, 65.10, 53.41
 - 02/01/2028: 60.81, 65.10, 53.49
 - 03/01/2028: 60.81, 65.10, 53.56
-- Average price of the 10 000 simulated curves: 64.85 EUR/MWh
+
+Average price of the 10 000 simulated curves: 64.85 EUR/MWh
