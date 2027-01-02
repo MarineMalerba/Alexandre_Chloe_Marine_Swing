@@ -21,11 +21,10 @@ Other files:
 - results: We chose to add a copy of what our code prints, in case it does not run properly on another computer
 
 ## How to run the code 
-From the main folder of the project:
+From the main folder of the project, please execute these commands:
 
     pip install -r requirements.txt
     python scripts/main_run.py
     python src/simulation/forward_curve.py
-
-The first one takes around 1 minute because of the 10 000 curves. The second one shows the steps of the simulation (Part 2).
-
+    
+main_run.py should take around 1 minute to run because it has to price the option on the 10 000 curves. forward_curve.py shows the steps of the simulation (Part 2) and should run quite quickly.
