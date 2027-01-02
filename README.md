@@ -19,6 +19,8 @@ Other files:
 - scripts/main_run.py: the file to run to get all the prices of Part 1 and Part 3
 - data: the TTF forward curve data given with the project (date of 22/10/2026)
 - results: We chose to add a copy of what our code prints, in case it does not run properly on another computer
+- requirements.txt: All Python packages needed to run the code.
+- guidelines.docx: the word document with the guidelines of the project.
 
 ## How to run the code 
 From the main folder of the project, please execute these commands:
