@@ -14,7 +14,7 @@ class Forward:
         if qmin<0:
             raise ValueError("qmin volume must be a positive value")
         self.__strike=K
-        #Volume in still in GWh, conversion in MWh
+        #Volume is still in GWh, conversion in MWh
         self.__volume_mwh=qmin*1000
 
     def daily_payoff(self, daily_ttf_price):
