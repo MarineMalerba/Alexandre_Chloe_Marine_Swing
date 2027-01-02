@@ -24,6 +24,7 @@ Other files:
 
 ## How to run the code 
 From the main folder of the project, please execute these commands:
+
     pip install -r requirements.txt
     python scripts/main_run.py
     python src/simulation/forward_curve.py
