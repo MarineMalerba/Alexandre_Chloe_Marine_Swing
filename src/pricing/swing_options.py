@@ -50,6 +50,7 @@ class Swing_Option:
             maturity = T_list[i]
 
             # We instantiate the option for that specific day
+            # The curve gives us forward prices and not spot prices, so we have to discount the prices before using Black-Scholes
             opt = EuropeanOption(S=daily_price * np.exp(-rf_rate * maturity), K=self.K, T=maturity, r=rf_rate, sigma=sigma, option_type=self.option_type)
             # Append the price and the index 'i' to remember which day it was
             daily_calls.append((opt.price(), i))
