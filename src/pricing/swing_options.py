@@ -9,7 +9,7 @@ class Swing_Option:
   We use the Keppo method here.
   option_type = "call": the holder buys gas at K (long forward on qmin + strip of calls on qmax - qmin)
   option_type = "put" : the holder sells gas at K (short forward on qmin + strip of puts on qmax - qmin)
-  Qn is the global cap on total volume : we allocate Qn over the period, qmin every day and the rest on the best days.
+  Qn = Qmin = Qmax: we allocate exactly Qn over the period, qmin every day and the rest on the best days.
   """
   def __init__(self, K, qmin, qmax, Qn, option_type="call"):
         if option_type.lower() not in ["call", "put"]:
